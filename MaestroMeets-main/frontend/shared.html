@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared Medical Report - AI Medical Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; background: #fafdfb; color: #1a2e1f; line-height: 1.6; }
+    .wrap { max-width: 940px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid #dde8df; border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .muted { color: #7a9580; font-size: 13px; }
+    .title { font-size: 1.25rem; margin: 0 0 6px; color: #1a2e1f; font-weight: 700; }
+    .badge { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+    .ok { background: rgba(22,163,74,.08); color: #16a34a; border: 1px solid rgba(22,163,74,.25); }
+    .warn { background: rgba(217,119,6,.08); color: #d97706; border: 1px solid rgba(217,119,6,.25); }
+    .err { background: rgba(220,38,38,.08); color: #dc2626; border: 1px solid rgba(220,38,38,.25); }
+    .chain-card { border-radius: 12px; border: 1px solid #dde8df; padding: 12px 14px; background: #f8fcf9; }
+    .chain-card.ok-card { border-color: rgba(22,163,74,.3); background: linear-gradient(180deg, rgba(22,163,74,.04), rgba(22,163,74,.01)); }
+    .chain-card.warn-card { border-color: rgba(217,119,6,.25); background: linear-gradient(180deg, rgba(217,119,6,.04), rgba(217,119,6,.01)); }
+    .chain-card.err-card { border-color: rgba(220,38,38,.25); background: linear-gradient(180deg, rgba(220,38,38,.04), rgba(220,38,38,.01)); }
+    .chain-title { font-size: 1rem; font-weight: 700; margin: 0 0 4px; color: #1a2e1f; }
+    .chain-sub { color: #7a9580; font-size: 13px; margin-bottom: 10px; }
+    .chain-grid { display: grid; grid-template-columns: 170px 1fr; gap: 6px 10px; font-size: 13px; }
+    .chain-key { color: #4b6150; font-weight: 500; }
+    .chain-value { color: #1a2e1f; word-break: break-all; }
+    .chain-link { color: #16a34a; text-decoration: underline; display: inline-block; margin-top: 10px; }
+    input, button { border-radius: 8px; border: 1.5px solid #dde8df; background: #fff; color: #1a2e1f; padding: 10px 12px; font-family: inherit; font-size: 0.9rem; }
+    button { cursor: pointer; background: #16a34a; color: #fff; border: none; font-weight: 600; transition: background 0.15s; }
+    button:hover { background: #15803d; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
+    th, td { border-bottom: 1px solid #e8f0ea; text-align: left; padding: 8px 6px; color: #1a2e1f; }
+    th { color: #4b6150; font-weight: 600; background: #f1f8f3; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    h3 { color: #1a2e1f; font-size: 1rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 class="title">Shared Medical Report</h1>
+      <div id="status" class="muted">Loading...</div>
+    </div>
+
+    <div id="lockCard" class="card" style="display:none;">
+      <div class="muted" style="margin-bottom:8px;">This shared report is password protected.</div>
+      <input id="pw" type="password" placeholder="Enter password" />
+      <button id="unlockBtn">Unlock</button>
+      <div id="unlockMsg" class="muted" style="margin-top:8px;"></div>
+    </div>
+
+    <div id="reportCard" class="card" style="display:none;">
+      <div id="meta" class="muted"></div>
+      <div id="chain" style="margin:10px 0;"></div>
+      <h3 style="margin-top:14px;">Risk Summary</h3>
+      <div id="risk"></div>
+      <h3 style="margin-top:14px;">Parameters</h3>
+      <div id="params"></div>
+    </div>
+  </div>
+
+  <script>
+    const token = (location.pathname.split('/').pop() || '').trim();
+    const statusEl = document.getElementById('status');
+    const lockCard = document.getElementById('lockCard');
+    const reportCard = document.getElementById('reportCard');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const unlockMsg = document.getElementById('unlockMsg');
+
+    function esc(s) {
+      const t = document.createElement('div');
+      t.textContent = s == null ? '' : String(s);
+      return t.innerHTML;
+    }
+
+    function chainBadge(v) {
+      if (!v) {
+        return `<div class="chain-card warn-card"><div class="chain-title">Blockchain status unavailable</div><div class="chain-sub">No verification payload returned by server.</div></div>`;
+      }
+      if (v.available === false) {
+        return `<div class="chain-card warn-card"><div class="chain-title">Blockchain unavailable</div><div class="chain-sub">${esc(v.message || 'Blockchain not configured on server')}</div></div>`;
+      }
+      const proof = v.blockchain || {};
+      const reportHash = v.report_hash || v.current_hash || proof.report_hash || '';
+      const txHash = proof.tx_hash || '';
+      const blockNumber = proof.block_number ?? '';
+      const txStatus = proof.status || '';
+      const etherscan = proof.etherscan_url || (txHash ? `https://sepolia.etherscan.io/tx/${txHash}` : '');
+      if (v.verified) {
+        const onChainText = v.on_chain_verified ? 'On-chain proof checked on Ethereum Sepolia.' : 'Integrity matched local anchored proof.';
+        return `<div class="chain-card ok-card"><div class="chain-title">Blockchain Verified</div><div class="chain-sub">${esc(onChainText)}</div><div class="chain-grid"><div class="chain-key">Report Hash (SHA-256):</div><div class="chain-value">${esc(reportHash || 'N/A')}</div><div class="chain-key">Transaction Hash:</div><div class="chain-value">${esc(txHash || 'N/A')}</div><div class="chain-key">Block:</div><div class="chain-value">${esc(blockNumber === '' ? 'N/A' : blockNumber)}${txStatus ? ` | Status: ${esc(txStatus)}` : ''}</div></div>${etherscan ? `<a class="chain-link" target="_blank" rel="noopener noreferrer" href="${esc(etherscan)}">View on Etherscan</a>` : ''}</div>`;
+      }
+      if (v.reason === 'not_anchored') {
+        return `<div class="chain-card warn-card"><div class="chain-title">Not anchored on-chain yet</div><div class="chain-sub">Create a new share link to trigger blockchain anchoring for this report.</div></div>`;
+      }
+      return `<div class="chain-card err-card"><div class="chain-title">Blockchain verification failed</div><div class="chain-sub">${esc(v.message || 'Integrity check failed')}</div>${(v.expected_hash || v.current_hash) ? `<div class="chain-grid"><div class="chain-key">Expected Hash:</div><div class="chain-value">${esc(v.expected_hash || 'N/A')}</div><div class="chain-key">Current Hash:</div><div class="chain-value">${esc(v.current_hash || 'N/A')}</div></div>` : ''}</div>`;
+    }
+
+    function renderReport(payload) {
+      const report = payload.report || {};
+      const rs = report.risk_summary || {};
+      const params = Array.isArray(report.parameters) ? report.parameters : [];
+      document.getElementById('meta').textContent = `File: ${report.filename || 'N/A'} | Report ID: ${report.id || 'N/A'}`;
+      document.getElementById('chain').innerHTML = chainBadge(payload.blockchain_verify);
+      document.getElementById('risk').innerHTML =
+        `Score: <strong>${rs.health_score ?? 'N/A'}</strong> (${rs.score_label || 'N/A'}) | ` +
+        `Normal: ${rs.normal_count ?? 0}, Borderline: ${rs.borderline_count ?? 0}, Abnormal: ${rs.abnormal_count ?? 0}`;
+      document.getElementById('params').innerHTML = `
+        <table>
+          <thead><tr><th>Name</th><th>Value</th><th>Status</th><th>Range</th></tr></thead>
+          <tbody>
+            ${params.map(p => `<tr><td>${esc(p.name || '')}</td><td>${esc(p.value || '')} ${esc(p.unit || '')}</td><td>${esc(p.status || '')}</td><td>${esc(p.normal_min || '')} - ${esc(p.normal_max || '')}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+      reportCard.style.display = 'block';
+      lockCard.style.display = 'none';
+      statusEl.textContent = 'Shared report loaded.';
+    }
+
+    async function loadShared() {
+      const res = await fetch(`/api/shared-data/${token}`);
+      if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(err.detail || 'Failed to load shared report'); }
+      const data = await res.json();
+      if (data.locked) { statusEl.textContent = 'Password required.'; lockCard.style.display = 'block'; reportCard.style.display = 'none'; return; }
+      renderReport(data);
+    }
+
+    unlockBtn.addEventListener('click', async () => {
+      const password = document.getElementById('pw').value || '';
+      if (!password) return;
+      unlockMsg.textContent = 'Unlocking...';
+      const res = await fetch(`/api/shared-data/${token}/unlock`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+      if (!res.ok) { const err = await res.json().catch(() => ({})); unlockMsg.textContent = err.detail || 'Unlock failed'; return; }
+      renderReport(await res.json());
+    });
+
+    loadShared().catch((e) => { statusEl.textContent = e.message || 'Could not load shared report'; lockCard.style.display = 'none'; reportCard.style.display = 'none'; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal - AI Medical Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        body {
+            background: var(--bg-primary);
+            min-height: 100vh;
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1020px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ─── Left Hero ─── */
+        .auth-hero {
+            padding: 44px 40px;
+            background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 45%, #bbf7d0 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40px; right: -40px;
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: rgba(22, 163, 74, 0.06);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(22, 163, 74, 0.1);
+            border: 1px solid rgba(22, 163, 74, 0.2);
+            border-radius: 20px;
+            font-size: 0.78rem;
+            color: var(--green-700);
+            font-weight: 600;
+            margin-bottom: 22px;
+            width: fit-content;
+        }
+
+        .hero-badge svg { width: 14px; height: 14px; }
+
+        .auth-hero h1 {
+            font-size: 2.1rem;
+            line-height: 1.22;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .auth-hero p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 28px;
+            max-width: 380px;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-feature-icon {
+            width: 28px; height: 28px;
+            border-radius: 7px;
+            background: rgba(22, 163, 74, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-feature-icon svg { width: 14px; height: 14px; color: var(--accent-primary); }
+
+        /* ─── Right Forms ─── */
+        .auth-forms {
+            padding: 40px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-container {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .form-container.active { display: block; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-header { margin-bottom: 24px; }
+
+        .form-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .input-group { margin-bottom: 14px; }
+
+        .input-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px 13px;
+            background: #fff;
+            border: 1.5px solid var(--border-default);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font);
+            font-size: 0.9rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-focus);
+        }
+
+        .input-field::placeholder { color: var(--text-muted); font-size: 0.85rem; }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            margin-top: 6px;
+            justify-content: center;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .auth-switch a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-switch a:hover { color: var(--green-700); text-decoration: underline; }
+
+        /* Patient ID display */
+        .patient-id-display {
+            display: none;
+            text-align: center;
+            padding: 28px 20px;
+            animation: fadeUp 0.4s ease;
+        }
+
+        .patient-id-display.show { display: block; }
+
+        .pid-success-icon {
+            width: 56px; height: 56px;
+            margin: 0 auto 16px;
+            background: var(--green-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pid-success-icon svg { width: 28px; height: 28px; color: var(--accent-primary); }
+
+        .pid-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .pid-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--accent-primary);
+            background: var(--green-50);
+            border: 2px dashed var(--green-300);
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            display: inline-block;
+            margin-bottom: 14px;
+            user-select: all;
+        }
+
+        .pid-note {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Error message */
+        .form-error {
+            display: none;
+            padding: 8px 12px;
+            background: rgba(220, 38, 38, 0.06);
+            border: 1px solid rgba(220, 38, 38, 0.15);
+            border-radius: var(--radius-sm);
+            color: var(--danger);
+            font-size: 0.82rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .form-error.show { display: block; }
+
+        /* Logo bottom */
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .auth-logo svg { width: 20px; height: 20px; }
+
+        @media (max-width: 768px) {
+            .auth-container { grid-template-columns: 1fr; max-width: 480px; }
+            .auth-hero { padding: 28px 24px; text-align: center; align-items: center; }
+            .auth-hero p { max-width: 100%; }
+            .auth-forms { padding: 28px 24px; }
+            .input-row { grid-template-columns: 1fr; }
+            .hero-features { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <!-- Left Hero -->
+            <div class="auth-hero">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    AI-Powered Health Reports
+                </div>
+                <h1>Your Health,<br><span class="gradient-text">Made Simple</span></h1>
+                <p>Upload your medical reports and get instant AI-powered analysis with easy-to-understand explanations, risk alerts, and personalized advice.</p>
+
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                        </div>
+                        Instant report analysis with explanations
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        Unique Patient ID for secure access
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        </div>
+                        Chat with AI health assistant anytime
+                    </div>
+                </div>
+
+                <div class="auth-logo">
+                    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="url(#grad1)" stroke-width="3"/><path d="M14 20h12M20 14v12" stroke="url(#grad1)" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#16a34a"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs></svg>
+                    <span class="logo-text" style="font-size: 1rem;">AI Medical <span class="accent">Dashboard</span></span>
+                </div>
+            </div>
+
+            <!-- Right Forms -->
+            <div class="auth-forms">
+
+                <!-- ═══ LOGIN FORM ═══ -->
+                <div class="form-container active" id="loginForm">
+                    <div class="form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Login with your Patient ID to continue</p>
+                    </div>
+                    <div class="form-error" id="loginError"></div>
+                    <form id="loginFormEl" onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <label class="input-label">Patient ID</label>
+                            <input type="text" class="input-field" id="loginPatientId" placeholder="e.g. PID-2026-A3X7K" required autocomplete="off">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Password</label>
+                            <input type="password" class="input-field" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn" id="loginBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                            Sign In
+                        </button>
+                    </form>
+                    <div class="auth-switch">
+                        New patient? <a onclick="showForm('signup')">Create an Account</a>
+                    </div>
+                </div>
+
+                <!-- ═══ SIGNUP FORM ═══ -->
+                <div class="form-container" id="signupForm">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Fill in your details to get your unique Patient ID</p>
+                    </div>
+                    <div class="form-error" id="signupError"></div>
+                    <form id="signupFormEl" onsubmit="handleSignup(event)">
+                        <div class="input-group">
+                            <label class="input-label">Full Name</label>
+                            <input type="text" class="input-field" id="signupName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label class="input-label">Phone Number</label>
+                                <input type="tel" class="input-field" id="signupPhone" placeholder="+91 9876543210" required>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Age</label>
+                                <input type="number" class="input-field" id="signupAge" placeholder="e.g. 28" min="1" max="120" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Email Address</label>
+                            <input type="email" class="input-field" id="signupEmail" placeholder="you@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Password</label>
+                            <input type="password" class="input-field" id="signupPassword" placeholder="Create a password (min 4 chars)" minlength="4" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn" id="signupBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                            Create Account
+                        </button>
+                    </form>
+                    <div class="auth-switch">
+                        Already registered? <a onclick="showForm('login')">Sign In</a>
+                    </div>
+                </div>
+
+                <!-- ═══ PATIENT ID RESULT ═══ -->
+                <div class="patient-id-display" id="pidDisplay">
+                    <div class="pid-success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h2 style="margin-bottom: 6px; color: var(--text-primary);">Account Created!</h2>
+                    <p class="pid-label">Your unique Patient ID is:</p>
+                    <div class="pid-value" id="pidValueDisplay">PID-0000-XXXXX</div>
+                    <p class="pid-note">⚠️ Please save this ID. You will need it to log in.<br>It has been copied to your clipboard.</p>
+                    <button class="btn btn-primary submit-btn" onclick="showForm('login')" style="max-width: 280px; margin: 0 auto;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        Go to Login
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ─── Check if already logged in ───
+        (function() {
+            const user = localStorage.getItem('medinsight_patient_id');
+            if (user) {
+                window.location.href = '/dashboard';
+            }
+        })();
+
+        // ─── Form switching ───
+        function showForm(form) {
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('pidDisplay').classList.remove('show');
+
+            if (form === 'login') document.getElementById('loginForm').classList.add('active');
+            else if (form === 'signup') document.getElementById('signupForm').classList.add('active');
+
+            // Clear errors
+            document.getElementById('loginError').classList.remove('show');
+            document.getElementById('signupError').classList.remove('show');
+        }
+
+        // ─── Signup handler ───
+        async function handleSignup(e) {
+            e.preventDefault();
+            const errorEl = document.getElementById('signupError');
+            errorEl.classList.remove('show');
+
+            const name = document.getElementById('signupName').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const age = document.getElementById('signupAge').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+
+            const btn = document.getElementById('signupBtn');
+            const origHTML = btn.innerHTML;
+            btn.innerHTML = '<span class="progress-spinner" style="width:16px;height:16px;border-width:2px;margin:0;"></span> Creating...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, age, email, password }),
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.detail || 'Signup failed');
+                }
+
+                // Show Patient ID
+                document.getElementById('pidValueDisplay').textContent = data.patient_id;
+                document.getElementById('loginForm').classList.remove('active');
+                document.getElementById('signupForm').classList.remove('active');
+                document.getElementById('pidDisplay').classList.add('show');
+
+                // Copy to clipboard
+                try { await navigator.clipboard.writeText(data.patient_id); } catch {}
+
+                showToast('Account created successfully!', 'success');
+
+            } catch (err) {
+                errorEl.textContent = err.message;
+                errorEl.classList.add('show');
+            } finally {
+                btn.innerHTML = origHTML;
+                btn.disabled = false;
+            }
+        }
+
+        // ─── Login handler ───
+        async function handleLogin(e) {
+            e.preventDefault();
+            const errorEl = document.getElementById('loginError');
+            errorEl.classList.remove('show');
+
+            const patient_id = document.getElementById('loginPatientId').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const btn = document.getElementById('loginBtn');
+            const origHTML = btn.innerHTML;
+            btn.innerHTML = '<span class="progress-spinner" style="width:16px;height:16px;border-width:2px;margin:0;"></span> Signing in...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ patient_id, password }),
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.detail || 'Login failed');
+                }
+
+                // Save session
+                localStorage.setItem('medinsight_patient_id', data.patient_id);
+                localStorage.setItem('medinsight_user', data.name);
+                localStorage.setItem('medinsight_email', data.email || '');
+                localStorage.setItem('medinsight_age', data.age || '');
+
+                showToast(`Welcome back, ${data.name}!`, 'success');
+
+                // Redirect to dashboard
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 800);
+
+            } catch (err) {
+                errorEl.textContent = err.message;
+                errorEl.classList.add('show');
+            } finally {
+                btn.innerHTML = origHTML;
+                btn.disabled = false;
+            }
+        }
+
+        // ─── Toast ───
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(30px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>

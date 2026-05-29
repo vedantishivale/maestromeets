@@ -1,0 +1,584 @@
+{
+  "filename": "report-bb68b7acb5aec5583081ee3f67c08fecc4c7308d (1).pdf",
+  "raw_text": "PO No :PO1096355880-961\nName : Ms.SHAILAJA DESHMUKH :\nAge/Gender : 51/Female Registration Date : 28-Aug-22 09:26 AM\nPatient ID : MGP149100 Collection Date : 28/Aug/2022 06:46AM\nBarcode ID / Order ID : A9688557 / 5510178 Sample Receive Date : 28/Aug/2022 11:43AM\nReferred By : Dr. Report Status : Final Report\nSample Type : WHOLE BLOOD-EDTA Report Date : 28/Aug/2022 04:32PM\nHAEMATOLOGY\nCOMPREHENSIVE SILVER FULL BODY CHECKUP\nTest Name Result Unit Bio. Ref. Range Method\nGlycosylated Hemoglobin (HbA1c) 6.4 % 4 - 5.6 HPLC\nEstimated average glucose (eAG) 136.98 mg/dL Calculated\nComment:\nInterpretation:\nHbA1c%\n≤5.6 Normal\n5.7-6.4 At Risk For Diabetes\n≥6.5 Diabetes\nAdapted from American Diabetes Association.\nComments:-\nA 3 to 6 monthly monitoring is recommended in diabetics. People with diabetes should get the test done more often if their blood\nsugar stays too high or if their healthcare provider makes any change in the treatment plan. HbA1c concentration represent the\nintegrated values for blood glucose over the preceding 8-12 weeks and is not affected by daily glucose fluctuation, exercise &\nrecent food intake.\nPlease note, Glycemic goal should be individualized based on duration of diabetes, age/life expectancy, comorbid conditions,\nknown CVD or advanced microvascular complications, hypoglycemia unawareness, and individual patient considerations.\nFactors that interfere with HbA1c Measurement: Hemoglobin variants, elevated fetal hemoglobin (HbF) and chemically modified\nderivatives of hemoglobin (e.g. carbamylated Hb in patients with renal failure) can affect the accuracy of HbA1c measurements.\nFactors that affect interpretation of HbA1c Measurement: Any condition that shortens erythrocyte survival or decrease mean\nerythrocyte age (e. g., recovery from acute blood loss, hemolytic anemia, HbSS, HbCC, and HbSC) will falsely lower HbA1c test\nresults regardless of the assay method used. Iron deficiency anemia is associated with higher HbA1c.\nNote: Presence of Hemoglobin variant",
+  "parameters": [
+    {
+      "key": "hba1c",
+      "name": "HbA1c (Glycated Hemoglobin)",
+      "value": 1.0,
+      "unit": "%",
+      "category": "Blood Sugar",
+      "normal_min": 4.0,
+      "normal_max": 5.6,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Chronic low blood sugar",
+      "description": "Average blood sugar over the past 2-3 months",
+      "explanation": "Your HbA1c is low, indicating consistently low blood sugar. Discuss with your doctor."
+    },
+    {
+      "key": "esr",
+      "name": "Erythrocyte Sedimentation Rate",
+      "value": 53.0,
+      "unit": "mm/hr",
+      "category": "Complete Blood Count",
+      "normal_min": 0,
+      "normal_max": 20,
+      "status": "High",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Infection, inflammation, autoimmune disease",
+      "description": "Measures inflammation in your body",
+      "explanation": "Your Erythrocyte Sedimentation Rate (53.0 mm/hr) is higher than normal (0-20 mm/hr). This may indicate: Infection, inflammation, autoimmune disease. Consult your doctor."
+    },
+    {
+      "key": "hematocrit",
+      "name": "Hematocrit",
+      "value": 23.3,
+      "unit": "%",
+      "category": "Complete Blood Count",
+      "normal_min": 40.0,
+      "normal_max": 54.0,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Anemia, blood loss",
+      "description": "Percentage of blood that is red blood cells",
+      "explanation": "Your Hematocrit (23.3 %) is lower than normal (40.0-54.0 %). This may indicate: Anemia, blood loss. Consult your doctor."
+    },
+    {
+      "key": "hemoglobin",
+      "name": "Hemoglobin",
+      "value": 1.0,
+      "unit": "g/dL",
+      "category": "Complete Blood Count",
+      "normal_min": 12.0,
+      "normal_max": 17.5,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Anemia, fatigue, weakness",
+      "description": "Hemoglobin carries oxygen in your blood",
+      "explanation": "Your hemoglobin is lower than normal, meaning your blood isn't carrying enough oxygen. You might feel tired or weak. Eat iron-rich foods like spinach and lentils. Consult your doctor about iron supplements."
+    },
+    {
+      "key": "platelets",
+      "name": "Platelet Count",
+      "value": 396.0,
+      "unit": "cells/mcL",
+      "category": "Complete Blood Count",
+      "normal_min": 150.0,
+      "normal_max": 410.0,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Bleeding risk, bruising easily",
+      "description": "Platelets help your blood clot and stop bleeding",
+      "explanation": "Your platelet count is low. You may bruise easily or bleed more. Avoid injury-prone activities and consult your doctor."
+    },
+    {
+      "key": "wbc",
+      "name": "White Blood Cell Count",
+      "value": 7.03,
+      "unit": "cells/mcL",
+      "category": "Complete Blood Count",
+      "normal_min": 4.0,
+      "normal_max": 10.0,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Weak immune system, bone marrow problems",
+      "description": "White blood cells fight infections in your body",
+      "explanation": "Your white blood cell count is low, meaning your immune system is weaker. Practice good hygiene and see your doctor."
+    },
+    {
+      "key": "chloride",
+      "name": "Chloride",
+      "value": 6.0,
+      "unit": "mEq/L",
+      "category": "Electrolytes",
+      "normal_min": 98,
+      "normal_max": 106,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Alkalosis, fluid loss",
+      "description": "Helps maintain fluid balance and acid-base balance",
+      "explanation": "Your Chloride (6.0 mEq/L) is lower than normal (98-106 mEq/L). This may indicate: Alkalosis, fluid loss. Consult your doctor."
+    },
+    {
+      "key": "potassium",
+      "name": "Potassium",
+      "value": 2.0,
+      "unit": "mEq/L",
+      "category": "Electrolytes",
+      "normal_min": 3.5,
+      "normal_max": 5.0,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Muscle weakness, cramps, irregular heartbeat",
+      "description": "Essential for heart rhythm and muscle function",
+      "explanation": "Your potassium is low. Eat bananas, oranges, and potatoes."
+    },
+    {
+      "key": "sodium",
+      "name": "Sodium",
+      "value": 1.0,
+      "unit": "mEq/L",
+      "category": "Electrolytes",
+      "normal_min": 136,
+      "normal_max": 145,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Confusion, muscle weakness, seizures",
+      "description": "Helps control fluid balance and nerve/muscle function",
+      "explanation": "Your sodium is low. Can cause confusion and weakness. Consult your doctor."
+    },
+    {
+      "key": "alkaline_phosphatase",
+      "name": "Alkaline Phosphatase",
+      "value": 1.0,
+      "unit": "U/L",
+      "category": "Liver Function",
+      "normal_min": 44,
+      "normal_max": 147,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Malnutrition, zinc deficiency",
+      "description": "Enzyme found in liver and bones",
+      "explanation": "Your Alkaline Phosphatase (1.0 U/L) is lower than normal (44-147 U/L). This may indicate: Malnutrition, zinc deficiency. Consult your doctor."
+    },
+    {
+      "key": "sgot",
+      "name": "SGOT (AST)",
+      "value": 97.0,
+      "unit": "U/L",
+      "category": "Liver Function",
+      "normal_min": 70.0,
+      "normal_max": 99.0,
+      "status": "High",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Liver damage, hepatitis, heart problems",
+      "description": "Liver enzyme that indicates liver health",
+      "explanation": "Your SGOT liver enzyme is elevated, possibly indicating liver issues. Avoid alcohol and see your doctor."
+    },
+    {
+      "key": "t3",
+      "name": "T3 (Triiodothyronine)",
+      "value": 4.0,
+      "unit": "ng/dL",
+      "category": "Thyroid Function",
+      "normal_min": 80,
+      "normal_max": 200,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Hypothyroidism, fatigue, weight gain",
+      "description": "Thyroid hormone that regulates metabolism",
+      "explanation": "Your T3 (Triiodothyronine) (4.0 ng/dL) is lower than normal (80-200 ng/dL). This may indicate: Hypothyroidism, fatigue, weight gain. Consult your doctor."
+    },
+    {
+      "key": "calcium",
+      "name": "Calcium",
+      "value": 1.0,
+      "unit": "mg/dL",
+      "category": "Vitamins & Minerals",
+      "normal_min": 8.5,
+      "normal_max": 10.5,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Muscle cramps, numbness, weak bones",
+      "description": "Essential for bones, muscles, and nerve function",
+      "explanation": "Your calcium is low. Increase dairy and leafy greens. Consider supplements with vitamin D."
+    },
+    {
+      "key": "iron",
+      "name": "Serum Iron",
+      "value": 28.0,
+      "unit": "mcg/dL",
+      "category": "Vitamins & Minerals",
+      "normal_min": 60,
+      "normal_max": 170,
+      "status": "Low",
+      "color": "#FF1744",
+      "severity": 2,
+      "risk": "Iron deficiency anemia, fatigue",
+      "description": "Iron in your blood, needed for oxygen transport",
+      "explanation": "Your iron is low, which can cause fatigue and anemia. Eat iron-rich foods and vitamin C to help absorption."
+    },
+    {
+      "key": "hdl_cholesterol",
+      "name": "HDL Cholesterol (Good)",
+      "value": 36.0,
+      "unit": "mg/dL",
+      "category": "Lipid Profile",
+      "normal_min": 40.0,
+      "normal_max": 60.0,
+      "status": "Borderline Low",
+      "color": "#FFD600",
+      "severity": 1,
+      "risk": "Increased heart disease risk",
+      "description": "'Good' cholesterol that protects your heart",
+      "explanation": "Your HDL ('good') cholesterol is low. Exercise more and eat healthy fats (olive oil, nuts)."
+    },
+    {
+      "key": "vitamin_b12",
+      "name": "Vitamin B12",
+      "value": 177.0,
+      "unit": "pg/mL",
+      "category": "Vitamins & Minerals",
+      "normal_min": 187.0,
+      "normal_max": 883.0,
+      "status": "Borderline Low",
+      "color": "#FFD600",
+      "severity": 1,
+      "risk": "Nerve damage, anemia, fatigue, memory problems",
+      "description": "Essential for nerve function and red blood cell production",
+      "explanation": "Your B12 is low, which can cause fatigue and nerve problems. Eat more meat, fish, dairy or take supplements."
+    },
+    {
+      "key": "vitamin_d",
+      "name": "Vitamin D",
+      "value": 25.0,
+      "unit": "ng/mL",
+      "category": "Vitamins & Minerals",
+      "normal_min": 30,
+      "normal_max": 100,
+      "status": "Borderline Low",
+      "color": "#FFD600",
+      "severity": 1,
+      "risk": "Weak bones, fatigue, depression, frequent illness",
+      "description": "Essential for bone health and immune function",
+      "explanation": "Your Vitamin D is low. Get more sun (15-20 min daily), eat fatty fish, and consider supplements."
+    },
+    {
+      "key": "blood_sugar_fasting",
+      "name": "Fasting Blood Sugar",
+      "value": 100.0,
+      "unit": "mg/dL",
+      "category": "Blood Sugar",
+      "normal_min": 100.0,
+      "normal_max": 125.0,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Blood sugar level after fasting (no food for 8+ hours)",
+      "explanation": "Your fasting blood sugar is normal. Your body processes sugar properly."
+    },
+    {
+      "key": "bun",
+      "name": "Blood Urea Nitrogen",
+      "value": 16.0,
+      "unit": "mg/dL",
+      "category": "Kidney Function",
+      "normal_min": 8.0,
+      "normal_max": 23.0,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Measures nitrogen in blood from urea, reflects kidney function",
+      "explanation": "Your Blood Urea Nitrogen (16.0 mg/dL) is within normal range (8.0-23.0 mg/dL)."
+    },
+    {
+      "key": "creatinine",
+      "name": "Creatinine",
+      "value": 0.66,
+      "unit": "mg/dL",
+      "category": "Kidney Function",
+      "normal_min": 0.5,
+      "normal_max": 1.1,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Waste product filtered by kidneys, shows kidney health",
+      "explanation": "Your creatinine is normal. Your kidneys are working well."
+    },
+    {
+      "key": "uric_acid",
+      "name": "Uric Acid",
+      "value": 4.7,
+      "unit": "mg/dL",
+      "category": "Kidney Function",
+      "normal_min": 2.5,
+      "normal_max": 6.2,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Waste product from purine breakdown",
+      "explanation": "Your uric acid is normal."
+    },
+    {
+      "key": "ldl_cholesterol",
+      "name": "LDL Cholesterol (Bad)",
+      "value": 67.0,
+      "unit": "mg/dL",
+      "category": "Lipid Profile",
+      "normal_min": 0,
+      "normal_max": 100,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "'Bad' cholesterol that can clog arteries",
+      "explanation": "Your LDL cholesterol is optimal."
+    },
+    {
+      "key": "total_cholesterol",
+      "name": "Total Cholesterol",
+      "value": 123.0,
+      "unit": "mg/dL",
+      "category": "Lipid Profile",
+      "normal_min": 0,
+      "normal_max": 200,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Total amount of cholesterol in your blood",
+      "explanation": "Your total cholesterol is within the desirable range."
+    },
+    {
+      "key": "triglycerides",
+      "name": "Triglycerides",
+      "value": 98.0,
+      "unit": "mg/dL",
+      "category": "Lipid Profile",
+      "normal_min": 0,
+      "normal_max": 150,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Fat in your blood from food you eat",
+      "explanation": "Your triglyceride level is normal."
+    },
+    {
+      "key": "albumin",
+      "name": "Albumin",
+      "value": 3.7,
+      "unit": "g/dL",
+      "category": "Liver Function",
+      "normal_min": 3.5,
+      "normal_max": 5.0,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Protein made by your liver, keeps fluid in bloodstream",
+      "explanation": "Your Albumin (3.7 g/dL) is within normal range (3.5-5.0 g/dL)."
+    },
+    {
+      "key": "sgpt",
+      "name": "SGPT (ALT)",
+      "value": 1.0,
+      "unit": "U/L",
+      "category": "Liver Function",
+      "normal_min": 0,
+      "normal_max": 40,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Liver enzyme primarily found in the liver",
+      "explanation": "Your liver enzyme SGPT is normal."
+    },
+    {
+      "key": "bilirubin_total",
+      "name": "Total Bilirubin",
+      "value": 0.33,
+      "unit": "mg/dL",
+      "category": "Liver Function",
+      "normal_min": 0.2,
+      "normal_max": 1.2,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Waste product from red blood cell breakdown",
+      "explanation": "Your Total Bilirubin (0.33 mg/dL) is within normal range (0.2-1.2 mg/dL)."
+    },
+    {
+      "key": "tsh",
+      "name": "TSH (Thyroid Stimulating Hormone)",
+      "value": 3.045,
+      "unit": "mIU/L",
+      "category": "Thyroid Function",
+      "normal_min": 0.35,
+      "normal_max": 4.94,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Controls thyroid gland, affects metabolism and energy",
+      "explanation": "Your TSH is normal. Your thyroid is functioning properly."
+    },
+    {
+      "key": "ferritin",
+      "name": "Ferritin",
+      "value": 50.0,
+      "unit": "ng/mL",
+      "category": "Vitamins & Minerals",
+      "normal_min": 12,
+      "normal_max": 300,
+      "status": "Normal",
+      "color": "#00C853",
+      "severity": 0,
+      "risk": "",
+      "description": "Iron storage protein, shows body's iron reserves",
+      "explanation": "Your Ferritin (50.0 ng/mL) is within normal range (12-300 ng/mL)."
+    }
+  ],
+  "risk_summary": {
+    "total_parameters": 29,
+    "normal_count": 12,
+    "borderline_count": 3,
+    "abnormal_count": 14,
+    "health_score": 27,
+    "risks": [
+      {
+        "name": "Vitamin Deficiency",
+        "icon": "💊",
+        "severity": "high",
+        "matched_params": [
+          "Vitamin D",
+          "Vitamin B12",
+          "Calcium",
+          "Serum Iron"
+        ],
+        "advice": "You have vitamin or mineral deficiencies. Improve your diet, get adequate sunlight, and consider supplements as recommended by your doctor.",
+        "match_count": 4
+      },
+      {
+        "name": "Anemia Risk",
+        "icon": "🫀",
+        "severity": "high",
+        "matched_params": [
+          "Hemoglobin",
+          "Serum Iron",
+          "Hematocrit"
+        ],
+        "advice": "Your results suggest possible anemia. Eat iron-rich foods (spinach, red meat, lentils), take vitamin C to improve absorption, and consult your doctor about iron supplements.",
+        "match_count": 3
+      },
+      {
+        "name": "Electrolyte Imbalance",
+        "icon": "⚡",
+        "severity": "high",
+        "matched_params": [
+          "Sodium",
+          "Potassium",
+          "Chloride"
+        ],
+        "advice": "Electrolyte levels are abnormal. Stay hydrated, maintain a balanced diet, and consult your doctor.",
+        "match_count": 3
+      },
+      {
+        "name": "Liver Concern",
+        "icon": "🟤",
+        "severity": "moderate",
+        "matched_params": [
+          "SGOT (AST)"
+        ],
+        "advice": "Liver enzymes are elevated. Avoid alcohol and unnecessary medications, eat a balanced diet, and get a liver function evaluation from your doctor.",
+        "match_count": 1
+      },
+      {
+        "name": "Thyroid Disorder",
+        "icon": "🦋",
+        "severity": "moderate",
+        "matched_params": [
+          "T3 (Triiodothyronine)"
+        ],
+        "advice": "Thyroid values are abnormal. This affects metabolism, energy, and mood. Consult an endocrinologist for thyroid management.",
+        "match_count": 1
+      },
+      {
+        "name": "Infection / Inflammation",
+        "icon": "🔥",
+        "severity": "moderate",
+        "matched_params": [
+          "Erythrocyte Sedimentation Rate"
+        ],
+        "advice": "Elevated markers suggest active infection or inflammation. Rest, stay hydrated, and see your doctor if symptoms persist.",
+        "match_count": 1
+      }
+    ],
+    "score_label": "Critical",
+    "score_color": "#FF1744",
+    "organ_flags": [
+      {
+        "organ": "blood",
+        "risk_name": "Anemia Risk",
+        "severity": "high",
+        "matched_params": [
+          "Hemoglobin",
+          "Serum Iron",
+          "Hematocrit"
+        ],
+        "advice": "Your results suggest possible anemia. Eat iron-rich foods (spinach, red meat, lentils), take vitamin C to improve absorption, and consult your doctor about iron supplements."
+      },
+      {
+        "organ": "liver",
+        "risk_name": "Liver Concern",
+        "severity": "moderate",
+        "matched_params": [
+          "SGOT (AST)"
+        ],
+        "advice": "Liver enzymes are elevated. Avoid alcohol and unnecessary medications, eat a balanced diet, and get a liver function evaluation from your doctor."
+      },
+      {
+        "organ": "thyroid",
+        "risk_name": "Thyroid Disorder",
+        "severity": "moderate",
+        "matched_params": [
+          "T3 (Triiodothyronine)"
+        ],
+        "advice": "Thyroid values are abnormal. This affects metabolism, energy, and mood. Consult an endocrinologist for thyroid management."
+      },
+      {
+        "organ": "body",
+        "risk_name": "Vitamin Deficiency",
+        "severity": "high",
+        "matched_params": [
+          "Vitamin D",
+          "Vitamin B12",
+          "Calcium",
+          "Serum Iron"
+        ],
+        "advice": "You have vitamin or mineral deficiencies. Improve your diet, get adequate sunlight, and consider supplements as recommended by your doctor."
+      },
+      {
+        "organ": "immune",
+        "risk_name": "Infection / Inflammation",
+        "severity": "moderate",
+        "matched_params": [
+          "Erythrocyte Sedimentation Rate"
+        ],
+        "advice": "Elevated markers suggest active infection or inflammation. Rest, stay hydrated, and see your doctor if symptoms persist."
+      },
+      {
+        "organ": "electrolytes",
+        "risk_name": "Electrolyte Imbalance",
+        "severity": "high",
+        "matched_params": [
+          "Sodium",
+          "Potassium",
+          "Chloride"
+        ],
+        "advice": "Electrolyte levels are abnormal. Stay hydrated, maintain a balanced diet, and consult your doctor."
+      }
+    ]
+  },
+  "id": "d99956ba",
+  "timestamp": "2026-04-04T02:12:12.033233"
+}

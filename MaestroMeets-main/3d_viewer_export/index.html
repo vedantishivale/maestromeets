@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Human Body Map Viewer</title>
+
+    <!-- 1. Include Three.js and the necessary loaders/controls from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; background: #fafdfb; color: #1a2e1f; margin: 0; padding: 20px; }
+        /* 2. Style your container */
+        #bodyMapContainer {
+            width: 100%;
+            max-width: 600px;
+            height: 500px;
+            background-color: #f0fdf4;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Standalone 3D Body Map Viewer</h1>
+    
+    <!-- 3. Add the container where the 3D model will render -->
+    <div id="bodyMapContainer"></div>
+
+    <button onclick="simulateReport()">Test: Add Markers</button>
+    <button onclick="clearMarkers()">Test: Clear Markers</button>
+
+    <!-- 4. Include the viewer script -->
+    <script src="three-viewer.js"></script>
+
+    <!-- 5. Initialize and use the viewer -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById('bodyMapContainer');
+            // Initialize the viewer inside the container
+            if (window.initBodyViewer) {
+                window.initBodyViewer(container, []);
+            }
+        });
+
+        // Example: How to update the 3D map with organ warning data
+        function simulateReport() {
+            if (window.updateBodyViewer) {
+                const dummyData = [
+                    { organ: "heart", severity: "high", reason: "Elevated heart rate" },
+                    { organ: "lungs", severity: "moderate", reason: "Slight congestion" },
+                    { organ: "liver", severity: "low", reason: "Minor flag" }
+                ];
+                window.updateBodyViewer(dummyData);
+            }
+        }
+
+        function clearMarkers() {
+            if (window.updateBodyViewer) {
+                window.updateBodyViewer([]);
+            }
+        }
+    </script>
+</body>
+</html>

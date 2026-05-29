@@ -1,0 +1,5 @@
+# Python dependencies for DigiLocker / Sepolia sharing bundle
+web3>=7.0.0
+eth-account>=0.13.0
+python-dotenv>=1.0.0
+# Your host app already needs FastAPI + uvicorn

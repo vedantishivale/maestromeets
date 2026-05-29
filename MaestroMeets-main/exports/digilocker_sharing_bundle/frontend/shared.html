@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared Medical Report - MedInsight AI</title>
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #070d1c; color: #dfe8ff; }
+    .wrap { max-width: 980px; margin: 28px auto; padding: 0 16px; }
+    .card { background: #0d1630cc; border: 1px solid #2f4168; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .muted { color: #9fb1dc; font-size: 13px; }
+    .title { font-size: 20px; margin: 0 0 8px; }
+    .badge { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+    .ok { background: rgba(0,200,83,.18); color: #7ef5ab; border: 1px solid rgba(0,200,83,.45); }
+    .warn { background: rgba(255,193,7,.14); color: #ffd76a; border: 1px solid rgba(255,193,7,.4); }
+    .err { background: rgba(255,82,82,.15); color: #ff9898; border: 1px solid rgba(255,82,82,.4); }
+    .chain-card { border-radius: 12px; border: 1px solid #2f4168; padding: 12px 14px; background: #0b1329; }
+    .chain-card.ok-card { border-color: rgba(0,200,83,.45); background: linear-gradient(180deg, rgba(0,200,83,.10), rgba(0,200,83,.03)); }
+    .chain-card.warn-card { border-color: rgba(255,193,7,.35); background: linear-gradient(180deg, rgba(255,193,7,.10), rgba(255,193,7,.03)); }
+    .chain-card.err-card { border-color: rgba(255,82,82,.35); background: linear-gradient(180deg, rgba(255,82,82,.10), rgba(255,82,82,.03)); }
+    .chain-title { font-size: 17px; font-weight: 800; margin: 0 0 4px; }
+    .chain-sub { color: #9fb1dc; font-size: 13px; margin-bottom: 10px; }
+    .chain-grid { display: grid; grid-template-columns: 170px 1fr; gap: 8px 10px; font-size: 13px; }
+    .chain-key { color: #8ea5d8; }
+    .chain-value { color: #dfe8ff; word-break: break-all; }
+    .chain-link { color: #89b4ff; text-decoration: underline; display: inline-block; margin-top: 10px; }
+    input, button { border-radius: 10px; border: 1px solid #38507f; background: #08112a; color: #dfe8ff; padding: 10px 12px; }
+    button { cursor: pointer; background: #193566; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #223357; text-align: left; padding: 8px 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 class="title">Shared Medical Report</h1>
+      <div id="status" class="muted">Loading...</div>
+    </div>
+
+    <div id="lockCard" class="card" style="display:none;">
+      <div class="muted" style="margin-bottom:8px;">This shared report is password protected.</div>
+      <input id="pw" type="password" placeholder="Enter password" />
+      <button id="unlockBtn">Unlock</button>
+      <div id="unlockMsg" class="muted" style="margin-top:8px;"></div>
+    </div>
+
+    <div id="reportCard" class="card" style="display:none;">
+      <div id="meta" class="muted"></div>
+      <div id="chain" style="margin:10px 0;"></div>
+      <h3 style="margin-top:14px;">Risk Summary</h3>
+      <div id="risk"></div>
+      <h3 style="margin-top:14px;">Parameters</h3>
+      <div id="params"></div>
+    </div>
+  </div>
+
+  <script>
+    const token = (location.pathname.split('/').pop() || '').trim();
+    const statusEl = document.getElementById('status');
+    const lockCard = document.getElementById('lockCard');
+    const reportCard = document.getElementById('reportCard');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const unlockMsg = document.getElementById('unlockMsg');
+
+    function esc(s) {
+      const t = document.createElement('div');
+      t.textContent = s == null ? '' : String(s);
+      return t.innerHTML;
+    }
+
+    function chainBadge(v) {
+      if (!v) {
+        return `
+          <div class="chain-card warn-card">
+            <div class="chain-title">Blockchain status unavailable</div>
+            <div class="chain-sub">No verification payload returned by server.</div>
+          </div>
+        `;
+      }
+      if (v.available === false) {
+        return `
+          <div class="chain-card warn-card">
+            <div class="chain-title">Blockchain unavailable</div>
+            <div class="chain-sub">${esc(v.message || 'Blockchain not configured on server')}</div>
+          </div>
+        `;
+      }
+
+      const proof = v.blockchain || {};
+      const reportHash = v.report_hash || v.current_hash || proof.report_hash || '';
+      const txHash = proof.tx_hash || '';
+      const blockNumber = proof.block_number ?? '';
+      const txStatus = proof.status || '';
+      const etherscan = proof.etherscan_url || (txHash ? `https://sepolia.etherscan.io/tx/${txHash}` : '');
+
+      if (v.verified) {
+        const onChainText = v.on_chain_verified ? 'On-chain proof checked on Ethereum Sepolia.' : 'Integrity matched local anchored proof.';
+        return `
+          <div class="chain-card ok-card">
+            <div class="chain-title">Blockchain Verified</div>
+            <div class="chain-sub">${esc(onChainText)}</div>
+            <div class="chain-grid">
+              <div class="chain-key">Report Hash (SHA-256):</div><div class="chain-value">${esc(reportHash || 'N/A')}</div>
+              <div class="chain-key">Transaction Hash:</div><div class="chain-value">${esc(txHash || 'N/A')}</div>
+              <div class="chain-key">Block:</div><div class="chain-value">${esc(blockNumber === '' ? 'N/A' : blockNumber)}${txStatus ? ` | Status: ${esc(txStatus)}` : ''}</div>
+            </div>
+            ${etherscan ? `<a class="chain-link" target="_blank" rel="noopener noreferrer" href="${esc(etherscan)}">View on Etherscan</a>` : ''}
+          </div>
+        `;
+      }
+
+      if (v.reason === 'not_anchored') {
+        return `
+          <div class="chain-card warn-card">
+            <div class="chain-title">Not anchored on-chain yet</div>
+            <div class="chain-sub">Create a new share link to trigger blockchain anchoring for this report.</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="chain-card err-card">
+          <div class="chain-title">Blockchain verification failed</div>
+          <div class="chain-sub">${esc(v.message || 'Integrity check failed')}</div>
+          ${(v.expected_hash || v.current_hash) ? `
+            <div class="chain-grid">
+              <div class="chain-key">Expected Hash:</div><div class="chain-value">${esc(v.expected_hash || 'N/A')}</div>
+              <div class="chain-key">Current Hash:</div><div class="chain-value">${esc(v.current_hash || 'N/A')}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderReport(payload) {
+      const report = payload.report || {};
+      const rs = report.risk_summary || {};
+      const params = Array.isArray(report.parameters) ? report.parameters : [];
+      document.getElementById('meta').textContent = `File: ${report.filename || 'N/A'} | Report ID: ${report.id || 'N/A'}`;
+      document.getElementById('chain').innerHTML = chainBadge(payload.blockchain_verify);
+      document.getElementById('risk').innerHTML =
+        `Score: <strong>${rs.health_score ?? 'N/A'}</strong> (${rs.score_label || 'N/A'}) | ` +
+        `Normal: ${rs.normal_count ?? 0}, Borderline: ${rs.borderline_count ?? 0}, Abnormal: ${rs.abnormal_count ?? 0}`;
+      document.getElementById('params').innerHTML = `
+        <table>
+          <thead><tr><th>Name</th><th>Value</th><th>Status</th><th>Range</th></tr></thead>
+          <tbody>
+            ${params.map(p => `<tr><td>${esc(p.name || '')}</td><td>${esc(p.value || '')} ${esc(p.unit || '')}</td><td>${esc(p.status || '')}</td><td>${esc(p.normal_min || '')} - ${esc(p.normal_max || '')}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+      reportCard.style.display = 'block';
+      lockCard.style.display = 'none';
+      statusEl.textContent = 'Shared report loaded.';
+    }
+
+    async function loadShared() {
+      const res = await fetch(`/api/shared-data/${token}`);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || 'Failed to load shared report');
+      }
+      const data = await res.json();
+      if (data.locked) {
+        statusEl.textContent = 'Password required.';
+        lockCard.style.display = 'block';
+        reportCard.style.display = 'none';
+        return;
+      }
+      renderReport(data);
+    }
+
+    unlockBtn.addEventListener('click', async () => {
+      const password = document.getElementById('pw').value || '';
+      if (!password) return;
+      unlockMsg.textContent = 'Unlocking...';
+      const res = await fetch(`/api/shared-data/${token}/unlock`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        unlockMsg.textContent = err.detail || 'Unlock failed';
+        return;
+      }
+      const data = await res.json();
+      renderReport(data);
+    });
+
+    loadShared().catch((e) => {
+      statusEl.textContent = e.message || 'Could not load shared report';
+      lockCard.style.display = 'none';
+      reportCard.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

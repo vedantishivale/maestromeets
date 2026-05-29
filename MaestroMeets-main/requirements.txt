@@ -1,0 +1,15 @@
+fastapi==0.110.0
+uvicorn==0.27.1
+python-multipart==0.0.9
+pdfplumber==0.11.0
+Pillow==10.2.0
+pytesseract==0.3.10
+google-generativeai==0.4.1
+python-dotenv==1.0.1
+reportlab==4.1.0
+<<<<<<< HEAD
+=======
+matplotlib==3.8.0
+>>>>>>> d05df6c (Release v1)
+web3
+eth-account
